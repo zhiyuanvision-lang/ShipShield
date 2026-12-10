@@ -1,0 +1,51 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "shipshield",
+  "displayName": "Code Security, SAST & SBOM · ShipShield",
+  "version": "0.1.0",
+  "description": "Pre-flight code security, redacted secret scanning, AI slopsquatting supply-chain gate, CWE SAST, and CycloneDX SBOM compliance across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity, 100% locally.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use ShipShield in the current workspace",
+    "Run ShipShield on this project and open the interactive view"
+  ],
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/shipshield.html",
+  "repository": "https://github.com/zhiyuanvision-lang/ShipShield",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "security",
+    "sast",
+    "sbom",
+    "secret scanner",
+    "slopsquatting",
+    "typosquatting",
+    "supply chain",
+    "cyclonedx",
+    "cwe",
+    "license compliance",
+    "copyleft",
+    "devsecops",
+    "code security",
+    "gitleaks",
+    "semgrep",
+    "snyk",
+    "socket",
+    "vibe coding",
+    "mcp",
+    "cursor",
+    "claude code",
+    "codex",
+    "deepseek",
+    "vscode",
+    "代码安全",
+    "密钥扫描",
+    "供应链安全",
+    "安全审计",
+    "shipshield"
+  ]
+}

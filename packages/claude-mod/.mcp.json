@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "shipshield": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/shipshield.cjs",
+        "mcp"
+      ]
+    }
+  }
+}

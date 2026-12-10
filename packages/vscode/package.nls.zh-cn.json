@@ -1,0 +1,18 @@
+{
+  "displayName": "发版前代码安全与合规审计 · ShipShield",
+  "description": "发版前代码安全与合规审计工作台：100% 本机离线执行密钥脱敏扫描、AI 幻觉包与安装钩子检测、CWE SAST 规则及 CycloneDX SBOM 开源传染合规门禁。",
+  "shipshield.openStudio.title": "ShipShield: 打开安全、SAST 与 SBOM 审计工作台",
+  "shipshield.scanWorkspace.title": "ShipShield: 执行工作区发版前安全门禁扫描",
+  "shipshield.rateExtension.title": "ShipShield: 五星好评鼓励 ⭐",
+  "walkthrough.title": "30 秒上手 ShipShield 发版前代码安全与合规审计",
+  "walkthrough.description": "100% 本机离线完成脱敏密钥扫描、AI 幻觉包检测、CWE 安全规则与 CycloneDX SBOM 开源合规门禁。",
+  "walkthrough.stepSecrets.title": "1. 正则 + Shannon 熵密钥扫描与强制脱敏",
+  "walkthrough.stepSecrets.description": "自动识别 AWS/OpenAI/Anthropic/DeepSeek/GitHub/PEM 与 .env 凭证，严格脱敏为 <first4>**** 绝不外泄。",
+  "walkthrough.stepSecrets.media": "walkthroughs/step-secrets.zh-cn.md",
+  "walkthrough.stepSupply.title": "2. 拦截 AI 幻觉包与传染性开源许可证",
+  "walkthrough.stepSupply.description": "基于 Levenshtein 距离发现仿冒包与危险安装脚本，生成 CycloneDX 1.5 SBOM 并排查 AGPL/GPL 传染。\n[扫描当前工作区](command:shipshield.scanWorkspace)",
+  "walkthrough.stepSupply.media": "walkthroughs/step-supply.zh-cn.md",
+  "walkthrough.stepGate.title": "3. 查看 CWE 修复 Diff 并导出发版就绪证书",
+  "walkthrough.stepGate.description": "逐条展示 CWE 漏洞修复对比与 0–100 发版就绪评分，一键导出 .shipshield/certificate.md。\n[打开 ShipShield 工作台](command:shipshield.openStudio)",
+  "walkthrough.stepGate.media": "walkthroughs/step-gate.zh-cn.md"
+}

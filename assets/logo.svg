@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+
+  <!-- Outer Shield -->
+  <path d="M128 42 L194 68 V126 C194 169 166 201 128 216 C90 201 62 169 62 126 V68 Z" fill="url(#shield)"/>
+  <path d="M128 54 L182 76 V125 C182 161 159 188 128 202 C97 188 74 161 74 125 V76 Z" fill="#0F172A"/>
+
+  <!-- Checkmark + Code Brackets -->
+  <path d="M98 126 L118 146 L160 102" fill="none" stroke="#4ADE80" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="76" r="14" fill="#FDE047"/>
+</svg>

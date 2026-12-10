@@ -1,0 +1,83 @@
+{
+  "name": "dsh-shipshield",
+  "version": "0.1.0",
+  "description": "Pre-flight code security, redacted secret scanning, AI slopsquatting supply-chain gate, CWE SAST, and CycloneDX SBOM compliance across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity, 100% locally.",
+  "homepage": "https://zhiyuanv.com/shipshield.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhiyuanvision-lang/ShipShield.git",
+    "directory": "packages/harness"
+  },
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "security",
+    "sast",
+    "sbom",
+    "secret scanner",
+    "slopsquatting",
+    "typosquatting",
+    "supply chain",
+    "cyclonedx",
+    "cwe",
+    "license compliance",
+    "copyleft",
+    "devsecops",
+    "code security",
+    "gitleaks",
+    "semgrep",
+    "snyk",
+    "socket",
+    "vibe coding",
+    "mcp",
+    "cursor",
+    "claude code",
+    "codex",
+    "deepseek",
+    "vscode",
+    "代码安全",
+    "密钥扫描",
+    "供应链安全",
+    "安全审计",
+    "shipshield"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "web",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
