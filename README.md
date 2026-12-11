@@ -1,5 +1,7 @@
 # Code Security, SAST & SBOM · ShipShield
 
+[![zhiyuanvision-lang/ShipShield MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/ShipShield/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/ShipShield)
+
 > **Pre-flight code security, redacted secret scanning (`<first4>****`), AI slopsquatting supply-chain gate, CWE-mapped vibe-code SAST rules, and CycloneDX 1.5 SBOM copyleft compliance — 100% locally.**
 
 ![ShipShield Demo](assets/demo-shipshield-en.gif)
