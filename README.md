@@ -1,5 +1,7 @@
 # Secret Scan & SBOM License Check · ShipShield
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zhiyuanvision-lang-shipshield-a0e6fea8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zhiyuanvision-lang-shipshield-a0e6fea8)
+
 > **Pre-flight code security, redacted secret scanning (`<first4>****`), AI slopsquatting supply-chain gate, CWE-mapped vibe-code SAST rules, and CycloneDX 1.5 SBOM copyleft compliance — 100% locally.**
 
 ![ShipShield Demo](assets/demo-shipshield-en.gif)
