@@ -1,10 +1,10 @@
 {
-  "displayName": "发版前代码安全与合规审计 · ShipShield",
-  "description": "发版前代码安全与合规审计工作台：100% 本机离线执行密钥脱敏扫描、AI 幻觉包与安装钩子检测、CWE SAST 规则及 CycloneDX SBOM 开源传染合规门禁。",
+  "displayName": "密钥泄露检查与代码安全扫描 · ShipShield",
+  "description": "密钥泄露检查与代码安全扫描：发版前在本机做密钥扫描（API Key 自动脱敏），检测 AI幻觉包、依赖投毒等供应链安全风险，扫描代码漏洞，生成 CycloneDX SBOM 并检查 GPL 开源协议风险；代码不出本机。",
   "shipshield.openStudio.title": "ShipShield: 打开安全、SAST 与 SBOM 审计工作台",
   "shipshield.scanWorkspace.title": "ShipShield: 执行工作区发版前安全门禁扫描",
   "shipshield.rateExtension.title": "ShipShield: 五星好评鼓励 ⭐",
-  "walkthrough.title": "30 秒上手 ShipShield 发版前代码安全与合规审计",
+  "walkthrough.title": "30 秒上手 ShipShield 密钥泄露检查与代码安全扫描",
   "walkthrough.description": "100% 本机离线完成脱敏密钥扫描、AI 幻觉包检测、CWE 安全规则与 CycloneDX SBOM 开源合规门禁。",
   "walkthrough.stepSecrets.title": "1. 正则 + Shannon 熵密钥扫描与强制脱敏",
   "walkthrough.stepSecrets.description": "自动识别 AWS/OpenAI/Anthropic/DeepSeek/GitHub/PEM 与 .env 凭证，严格脱敏为 <first4>**** 绝不外泄。",

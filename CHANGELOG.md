@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+- New store title "Secret Scan & SBOM License Check · ShipShield", with a description and search keywords picked by what people type in each store.
+- Refreshed demo GIFs and social preview.
+- Private key files are scanned, a missing directory no longer passes with 100/GO, and the copied brief always matches the scan.
+
 ## 0.1.0 (2026-12-09)
 
 - Initial release of **Code Security, SAST & SBOM · ShipShield** across VS Code, Open VSX, Cursor, Claude Code, Codex, DeepSeek Harness (`dsh-shipshield`), Google Antigravity, and npm (`shipshield-mcp`).

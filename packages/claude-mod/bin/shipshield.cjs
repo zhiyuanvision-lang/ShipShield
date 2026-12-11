@@ -8766,19 +8766,33 @@ function applyPromoEvent(state, id, event, form, now, app) {
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
-  { id: "bothpage", name: "BothPage", homeDir: ".bothpage" },
+  { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
+  { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
+  { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
+  { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
+  { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
+  { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
+  { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
+  { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
   { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
+  { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
   { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
 ];
 
@@ -10997,7 +11011,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "shipshield",
-  version: "0.1.0",
+  version: "0.1.1",
   private: true,
   type: "module",
   description: "Pre-flight code security, redacted secret scanning, AI slopsquatting supply-chain gate, CWE SAST, and CycloneDX SBOM compliance for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -11007,12 +11021,12 @@ var package_default = {
   scripts: {
     build: "yunfan-release manifests && node scripts/build.mjs && yunfan-release package",
     "record:gifs": "node scripts/record-demo-gifs.mjs",
-    "package:release": "node /tmp/yunfan-release-run/prebuild-gate.mjs package:release",
+    "package:release": "node scripts/package-release.mjs",
     typecheck: "tsc --noEmit",
     test: "npm run build && node --test test/*.test.ts",
     "test:platform": "node ../../packages/kit-test/bin/yunfan-test.mjs",
-    check: "node /tmp/yunfan-release-run/prebuild-gate.mjs check",
-    "check:claude": "node /tmp/yunfan-release-run/prebuild-gate.mjs check:claude",
+    check: "npm run typecheck && npm test && yunfan-release manifests --check && yunfan-release parity",
+    "check:claude": "yunfan-release check-claude-plugin",
     "verify:release": "yunfan-release verify",
     "test:kit": "npm run check",
     serve: "node dist/bin/shipshield.cjs serve",
@@ -11126,7 +11140,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "description: Run pre-flight code security, redacted secret scanning, AI slopsquatting supply-chain checks, CWE-mapped vibe-code SAST rules, and CycloneDX SBOM copyleft audits before shipping.",
     "---",
     "",
-    "# Code Security, SAST & SBOM \xB7 ShipShield (DeepSeek Harness)",
+    "# Secret Scan & SBOM License Check \xB7 ShipShield (DeepSeek Harness)",
     "",
     `1. **Full Pre-Flight Scan**: Run \`${cli} scan --repo "<workspace>" --json\` for readinessScore (0..100), GO/NO-GO gate, redacted secrets, supply-chain checks, CWE SAST, and SBOM license conflicts.`,
     `2. **Redacted Secrets Audit**: Run \`${cli} secrets --repo "<workspace>" --json\` (all values are strictly redacted to \`<first4>****\`).`,
@@ -40707,8 +40721,14 @@ var TEXT_EXTENSIONS = /* @__PURE__ */ new Set([
   ".txt",
   ".mod",
   ".xml",
-  ".properties"
+  ".properties",
+  // 私钥常见的落盘形式；证书和公钥同后缀，但内容里没有 PRIVATE KEY 头，不会被报
+  ".pem",
+  ".key",
+  ".p8",
+  ".asc"
 ]);
+var SSH_KEY_NAME_RE = /^id_(?:rsa|dsa|ecdsa|ed25519)(?:$|[._-])/;
 var MAX_FILE_BYTES = 512 * 1024;
 var MAX_FILES = 500;
 function isCandidateTextFile(name) {
@@ -40716,8 +40736,29 @@ function isCandidateTextFile(name) {
   if (name === "Dockerfile" || name === "go.mod" || name === "requirements.txt" || name === "pyproject.toml" || name === "LICENSE" || name === "LICENSE.md") {
     return true;
   }
-  return TEXT_EXTENSIONS.has((0, import_node_path16.extname)(name).toLowerCase());
+  return SSH_KEY_NAME_RE.test(name) || TEXT_EXTENSIONS.has((0, import_node_path16.extname)(name).toLowerCase());
 }
+function readText(full) {
+  try {
+    if ((0, import_node_fs13.statSync)(full).size > MAX_FILE_BYTES) return void 0;
+    const buf = (0, import_node_fs13.readFileSync)(full);
+    return buf.includes(0) ? void 0 : buf.toString("utf8");
+  } catch {
+    return void 0;
+  }
+}
+var ScanInputError = class extends Error {
+  code;
+  path;
+  constructor(code, path = "") {
+    super(
+      code === "pathNotFound" ? `Path not found (\u76EE\u5F55\u4E0D\u5B58\u5728): ${path}` : `Nothing to scan (\u6CA1\u6709\u53EF\u626B\u63CF\u7684\u5185\u5BB9): 0 scannable files${path ? ` in ${path}` : ""}, so there is no GO / NO-GO verdict.`
+    );
+    this.name = "ScanInputError";
+    this.code = code;
+    this.path = path;
+  }
+};
 function walkWorkspaceFiles(repoPath) {
   if (!repoPath || !(0, import_node_fs13.existsSync)(repoPath)) return [];
   let st;
@@ -40727,12 +40768,8 @@ function walkWorkspaceFiles(repoPath) {
     return [];
   }
   if (st.isFile()) {
-    try {
-      const content = (0, import_node_fs13.readFileSync)(repoPath, "utf8");
-      return [{ path: repoPath, content }];
-    } catch {
-      return [];
-    }
+    const content = readText(repoPath);
+    return content === void 0 ? [] : [{ path: repoPath, content }];
   }
   if (!st.isDirectory()) return [];
   const collected = [];
@@ -40755,15 +40792,10 @@ function walkWorkspaceFiles(repoPath) {
       }
       if (!entry2.isFile() || !isCandidateTextFile(entry2.name)) continue;
       const full = (0, import_node_path16.join)(dir, entry2.name);
-      try {
-        const fileStat = (0, import_node_fs13.statSync)(full);
-        if (fileStat.size > MAX_FILE_BYTES) continue;
-        const buf = (0, import_node_fs13.readFileSync)(full);
-        if (buf.includes(0)) continue;
-        const rel = (0, import_node_path16.relative)(repoPath, full).split(import_node_path16.sep).join("/");
-        collected.push({ path: rel || entry2.name, content: buf.toString("utf8") });
-      } catch {
-      }
+      const content = readText(full);
+      if (content === void 0) continue;
+      const rel = (0, import_node_path16.relative)(repoPath, full).split(import_node_path16.sep).join("/");
+      collected.push({ path: rel || entry2.name, content });
     }
   };
   visit2(repoPath);
@@ -40791,8 +40823,10 @@ function parseDiffFiles(diffText) {
 }
 function collectInputFiles(input2) {
   const byPath = /* @__PURE__ */ new Map();
-  if (input2.repoPath?.trim()) {
-    for (const f of walkWorkspaceFiles(input2.repoPath.trim())) {
+  const repoPath = input2.repoPath?.trim();
+  if (repoPath) {
+    if (!(0, import_node_fs13.existsSync)(repoPath)) throw new ScanInputError("pathNotFound", repoPath);
+    for (const f of walkWorkspaceFiles(repoPath)) {
       byPath.set(f.path, f);
     }
   }
@@ -40810,6 +40844,7 @@ ${f.content}` } : f);
       }
     }
   }
+  if (byPath.size === 0) throw new ScanInputError("nothingToScan", repoPath);
   return [...byPath.values()];
 }
 
@@ -41634,7 +41669,7 @@ var SECRET_PATTERNS = [
     ruleId: "PEM_PRIVATE_KEY",
     secretType: "PEM Private Key",
     severity: "critical",
-    regex: /(-----BEGIN\s+(?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----)/g,
+    regex: /(-----BEGIN\s+(?:(?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY|PGP PRIVATE KEY BLOCK)-----)/g,
     remediation: "Remove private key material from git history (git filter-repo) and issue a new keypair."
   },
   {
@@ -42390,7 +42425,7 @@ async function startServer(options) {
           }
           const result = await shield.scanAll(scope);
           completed.add();
-          return sendJson(res, 200, result);
+          return sendJson(res, 200, { ...result, brief: buildShipShieldBrief(result) });
         }
         if (path === "/api/secrets" && req.method === "POST") {
           const body = await readJson(req);
@@ -42447,6 +42482,9 @@ async function startServer(options) {
       if (error62 instanceof TrialExpired) {
         if (!res.headersSent) sendJson(res, 402, { error: "trialExpired" });
         return;
+      }
+      if (error62 instanceof ScanInputError && !res.headersSent) {
+        return sendJson(res, 400, { error: error62.message, code: error62.code, path: error62.path });
       }
       if (!res.headersSent) sendJson(res, 500, { error: error62 instanceof Error ? error62.message : String(error62) });
       else res.end();

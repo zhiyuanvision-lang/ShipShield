@@ -1,4 +1,4 @@
-# Code Security, SAST & SBOM · ShipShield
+# Secret Scan & SBOM License Check · ShipShield
 
 Full local plugin package for Claude Code (including bundled `bin/shipshield.cjs` and `.mcp.json`).
 

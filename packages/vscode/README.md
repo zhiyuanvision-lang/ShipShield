@@ -1,4 +1,4 @@
-# Code Security, SAST & SBOM · ShipShield
+# Secret Scan & SBOM License Check · ShipShield
 
 Local pre-flight code security, redacted secret scanning (`<first4>****`), AI slopsquatting supply-chain gate, CWE-mapped vibe-code SAST rules, and CycloneDX 1.5 SBOM copyleft compliance gate inside VS Code, Cursor, Windsurf, TRAE, Claude Code, Codex, DeepSeek Harness, and Antigravity.
 

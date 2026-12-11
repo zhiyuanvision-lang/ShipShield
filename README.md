@@ -1,6 +1,4 @@
-# Code Security, SAST & SBOM · ShipShield
-
-[![zhiyuanvision-lang/ShipShield MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/ShipShield/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/ShipShield)
+# Secret Scan & SBOM License Check · ShipShield
 
 > **Pre-flight code security, redacted secret scanning (`<first4>****`), AI slopsquatting supply-chain gate, CWE-mapped vibe-code SAST rules, and CycloneDX 1.5 SBOM copyleft compliance — 100% locally.**
 
@@ -37,7 +35,7 @@ npx -y shipshield-mcp@latest install --hosts antigravity
 
 ### VS Code / Cursor / Windsurf / TRAE
 
-Install **Code Security, SAST & SBOM · ShipShield** (`inkmap.shipshield-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.shipshield-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/shipshield-vscode).
+Install **Secret Scan & SBOM License Check · ShipShield** (`inkmap.shipshield-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.shipshield-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/shipshield-vscode).
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 

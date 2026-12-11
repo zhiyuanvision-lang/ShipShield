@@ -3,7 +3,7 @@ name: shipshield
 description: Guide AI coding agents through pre-flight security & compliance audits: redacted secret checks (<first4>****), AI slopsquatting supply-chain verification, CWE-mapped vibe-code SAST rules, and CycloneDX SBOM copyleft compatibility gates.
 ---
 
-# Code Security, SAST & SBOM · ShipShield
+# Secret Scan & SBOM License Check · ShipShield
 
 ShipShield helps AI coding agents catch critical security, supply-chain, and open-source licensing blockers before code is committed or released.
 

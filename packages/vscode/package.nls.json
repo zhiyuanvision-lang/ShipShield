@@ -1,6 +1,6 @@
 {
-  "displayName": "Code Security, SAST & SBOM · ShipShield",
-  "description": "Pre-flight code security, redacted secret scanning, AI slopsquatting supply-chain gate, CWE SAST, and CycloneDX SBOM compliance across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity, 100% locally.",
+  "displayName": "Secret Scan & SBOM License Check · ShipShield",
+  "description": "Secret scan and SBOM license check: flag leaked API keys (redacted), slopsquatting and typosquatting packages, CWE SAST issues and GPL risks; export a CycloneDX SBOM. Local secret scanner and code security for Cursor, Claude Code, VS Code.",
   "shipshield.openStudio.title": "ShipShield: Open Security, SAST & SBOM Studio",
   "shipshield.scanWorkspace.title": "ShipShield: Run Pre-Flight Workspace Gate Scan",
   "shipshield.rateExtension.title": "ShipShield: Rate 5 Stars ⭐",
